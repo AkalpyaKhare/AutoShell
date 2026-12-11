@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoShell | Web Terminal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <div>
+                    <h2>AutoShell</h2>
+                    <span>Terminal Simulator</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-title">WORKSPACE</p>
+                <button class="nav-item active" id="terminalNav">
+                    <span>⌘</span> Terminal
+                </button>
+                <button class="nav-item" id="filesNav">
+                    <span>▤</span> File Explorer
+                </button>
+                <button class="nav-item" id="historyNav">
+                    <span>◷</span> Command History
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-title">SYSTEM</p>
+                <div class="system-info">
+                    <span>Status</span>
+                    <span class="online">● Online</span>
+                </div>
+                <div class="system-info">
+                    <span>Version</span>
+                    <span>1.0.0</span>
+                </div>
+                <div class="system-info">
+                    <span>Runtime</span>
+                    <span id="runtimeLabel">JavaScript fallback (C++/WASM optional)</span>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button id="themeButton" class="theme-button">
+                    ☀ Switch Theme
+                </button>
+                <p>AutoShell v1.0.0</p>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Terminal</h1>
+                    <p id="pageSubtitle">Interact with your virtual filesystem</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="status-indicator">● System Ready</span>
+                    <button id="resetButton" class="reset-button">
+                        ↻ Reset
+                    </button>
+                </div>
+            </header>
+
+            <!-- Terminal -->
+            <section id="terminalView" class="view active-view">
+                <div class="terminal-window">
+
+                    <div class="terminal-header">
+                        <div class="window-controls">
+                            <span class="red"></span>
+                            <span class="yellow"></span>
+                            <span class="green"></span>
+                        </div>
+                        <span class="terminal-title">autoshell — bash simulation</span>
+                        <button id="clearButton">Clear</button>
+                    </div>
+
+                    <div id="terminalOutput" class="terminal-output">
+                        <div class="welcome-message">
+                            <pre class="ascii-logo">
+   ___         __        _____ __         ____
+  /   | __  __/ /_____  / ___// /_  ___  / / /
+ / /| |/ / / / __/ __ \\__ \\/ __ \\/ _ \\/ / /
+/ ___ / /_/ / /_/ /_/ /__/ / / / /  __/ / /
+/_/  |_\\__,_/\\__/\\____/____/_/ /_/\\___/_/_/
+                            </pre>
+                            <p>Welcome to AutoShell Web Terminal!</p>
+                            <p>Type <span class="highlight">help</span> to see available commands.</p>
+                        </div>
+                    </div>
+
+                    <div class="terminal-input-area">
+                        <span id="terminalPrompt" class="prompt">
+                            user@autoshell:~$
+                        </span>
+                        <input
+                            type="text"
+                            id="commandInput"
+                            placeholder="Enter a command..."
+                            autocomplete="off"
+                            autofocus
+                        >
+                    </div>
+                </div>
+
+                <div class="terminal-hint">
+                    <span>↵ Enter to execute</span>
+                    <span>↑ ↓ Navigate command history</span>
+                    <span>Type help for commands</span>
+                </div>
+            </section>
+
+            <!-- File Explorer -->
+            <section id="filesView" class="view">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>File Explorer</h2>
+                        <span id="filePath">/home/user</span>
+                    </div>
+                    <div id="fileExplorer" class="file-explorer"></div>
+                </div>
+            </section>
+
+            <!-- History -->
+            <section id="historyView" class="view">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Command History</h2>
+                        <button id="clearHistoryButton">Clear History</button>
+                    </div>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>AutoShell Web Terminal</span>
+                <span id="footerPath">/home/user</span>
+                <span>JavaScript + C++ Runtime</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
